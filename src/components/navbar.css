@@ -1,0 +1,207 @@
+nav {
+    height: 5rem;
+    width: 100vw;
+    background: var(--color-primary);
+    display: grid;
+    place-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99;
+}
+
+.nav__toggle-btn {
+    display: none;
+}
+
+.nav__container {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.logo {
+    width: 7rem;
+    display: block;
+}
+
+.nav__links {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav__links a {
+    transition: var(--transition);
+}
+
+.nav__links a:hover {
+    color: var(--color-secondary);
+}
+
+.active-nav {
+    position: relative;
+}
+
+.active-nav::after {
+    content: '';
+    display: block;
+    width: 1.2rem;
+    height: 1.2rem;
+    background: var(--color-primary);
+    position: absolute;
+    left: calc(50% - 0.6rem);
+    transform: rotate(45deg);
+    margin-top: 1rem;
+}
+
+.nav__toggle-btn .svg {
+    color: var(--color-gray-100);
+}
+
+/* MEDIA QUERIES (medium and small screens) */
+@media screen and (max-width:1024px) {
+    .nav__toggle-btn {
+        display: inline-block;
+        background: transparent;
+        font-size: 1.8rem;
+        cursor: pointer;
+    }
+
+    .active-nav,
+    .active-nav::after {
+        display: none;
+    }
+
+    .nav__links {
+        position: absolute;
+        top: 100%;
+        flex-direction: column;
+        gap: 0;
+        left: 0;
+        width: 100%;
+        perspective: 1000px;
+        overflow: hidden;
+        visibility: hidden;
+    }
+
+    /* Initial state - completely hidden, no animation */
+    .nav__links.nav__initial {
+        visibility: hidden;
+    }
+
+    /* Open state - visible with opening animation */
+    .nav__links.nav__open {
+        visibility: visible;
+    }
+
+    .nav__links.nav__open li {
+        animation: navOpen 600ms ease forwards;
+    }
+
+    .nav__links.nav__open li:nth-child(1) {
+        animation-delay: 0ms;
+    }
+
+    .nav__links.nav__open li:nth-child(2) {
+        animation-delay: 150ms;
+    }
+
+    .nav__links.nav__open li:nth-child(3) {
+        animation-delay: 300ms;
+    }
+
+    .nav__links.nav__open li:nth-child(4) {
+        animation-delay: 450ms;
+    }
+
+    .nav__links.nav__open li:nth-child(5) {
+        animation-delay: 600ms;
+    }
+
+    .nav__links.nav__open li:nth-child(6) {
+        animation-delay: 750ms;
+    }
+
+    /* Close state - visible with closing animation */
+    .nav__links.nav__close {
+        visibility: visible;
+    }
+
+    .nav__links.nav__close li {
+        transform: rotateX(0);
+        opacity: 1;
+        animation: navClose 600ms ease forwards;
+    }
+
+    .nav__links.nav__close li:nth-child(1) {
+        animation-delay: 750ms;
+    }
+
+    .nav__links.nav__close li:nth-child(2) {
+        animation-delay: 600ms;
+    }
+
+    .nav__links.nav__close li:nth-child(3) {
+        animation-delay: 450ms;
+    }
+
+    .nav__links.nav__close li:nth-child(4) {
+        animation-delay: 300ms;
+    }
+
+    .nav__links.nav__close li:nth-child(5) {
+        animation-delay: 150ms;
+    }
+
+    .nav__links.nav__close li:nth-child(6) {
+        animation-delay: 0ms;
+    }
+
+    /* Rest of your CSS remains the same */
+    .nav__links li {
+        height: 4rem;
+        width: 100%;
+        box-shadow: -2rem 2rem 5rem rgba(0, 0, 0, 0.5);
+        transform: rotateX(90deg);
+        opacity: 0;
+        transform-origin: top;
+        animation-fill-mode: forwards;
+        backface-visibility: hidden;
+    }
+
+    @keyframes navOpen {
+        0% {
+            transform: rotateX(90deg);
+            opacity: 0;
+        }
+
+        100% {
+            transform: rotateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes navClose {
+        0% {
+            transform: rotateX(0);
+            opacity: 1;
+        }
+
+        100% {
+            transform: rotateX(90deg);
+            opacity: 0;
+        }
+    }
+
+    .nav__links li a {
+        background: var(--color-primary);
+        height: 100%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        padding: 1rem 5rem;
+        justify-content: center;
+    }
+}
